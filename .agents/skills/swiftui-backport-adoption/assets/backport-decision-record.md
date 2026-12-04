@@ -10,16 +10,15 @@
 | Required behavior and native/fallback deltas | | |
 | Affected call sites and helpers | | |
 | Verification commands and supported runtimes | | |
-| Named owner | | |
 | Decision-record convention | | |
-| Planned removal release | | |
+| Technical removal or review trigger | | |
 
 ## Context
 
 - Status: Proposed | Accepted | Blocked | Retired
 - Native API and signature:
 - Native availability by platform:
-- Consumer minimum targets:
+- Current minimum OS by consumer target and platform:
 - Supported platforms:
 - Affected modules and call sites:
 - Decision date:
@@ -69,7 +68,7 @@ Complete these fields only when a `Backported` type remains unannotated. Otherwi
 - Evidence supporting the independent product value:
 - Reason the type itself remains unannotated:
 - Compatibility-only modifiers, native conversions, bridges, compatibility initializers, and similar surfaces to deprecate:
-- Owner responsible for the retained value and exception:
+- Owner of the retained value and exception (optional):
 - Independent retained-type review/removal trigger:
 
 | Declaration or surface | Lifecycle role (`retained unannotated type` or `compatibility-only surface`) | Platform | Native since | Deprecated | Obsoleted or omitted | Replacement and message | Evidence, no-replacement reason, or exception |
@@ -91,10 +90,11 @@ Complete these fields only when a `Backported` type remains unannotated. Otherwi
 
 ## Ownership and Removal
 
-- Owner:
-- Native-availability removal trigger:
-- Planned removal release:
-- Actual removal release:
+- Named owner (optional):
+- Minimum OS for removal review by platform and affected targets:
+- Native replacement and verification needed before removal:
+- Planned app or package version shipping without the fallback (optional):
+- Actual app or package version that removed the fallback (on closure):
 - Closed date:
 - Compatibility-only surface removal trigger and evidence:
 - Retained-type review/removal status and evidence, if the exception applies:

@@ -28,11 +28,14 @@ Read consumer instructions and mark each input `Discovered`, `Confirmed`, or `Mi
 | Required behavior and native/fallback deltas | | |
 | Affected call sites and helpers | | |
 | Verification commands and supported runtimes | | |
-| Named owner | | |
 | Decision-record convention | | |
-| Planned removal release | | |
+| Technical removal or review trigger | | |
 
-Missing semantic, ownership, verification, or lifecycle inputs block implementation. Still produce a `Blocked` handoff with the table, the exact missing input, the safe next action, and any verified facts.
+For an OS backport, record each affected target's current minimum OS and the first OS version with the required native behavior on each platform. Review removal when all affected deployment targets reach their thresholds. Verify the replacement before deleting the fallback.
+
+The planned removal version is the version of the consuming app or package expected to ship without the fallback. A named owner and this product version are optional. If unknown, omit them and proceed without asking. An SDK version, OS version or product version alone cannot establish that removal is safe.
+
+If the consumer repository or module, required behavior, verification plan or technical removal conditions are unclear, pause implementation. Return a `Blocked` handoff with the table, exact gap, safe next action and verified facts.
 
 Verify native signatures and availability with Apple documentation or installed SDK declarations. Read `docs/BACKPORT_ADOPTION_GUIDE.md` when the consumer provides it; consumer rules take precedence.
 
@@ -57,7 +60,7 @@ Resolve the decision-record path in this order: repository instructions; an exis
 - Keep availability and platform branching inside the compatibility layer; keep concrete APIs in consumer modules.
 - Make every fallback delta and unavailable platform explicit. Block ungrounded parity, unsafe no-ops, and missing platform branches.
 - Decide lifecycle declaration by declaration and surface by surface. By default, each declaration whose compatibility purpose ends at verified native availability receives platform-specific `deprecated` equal to that availability and a message naming the replacement and removal condition.
-- Keep a `Backported` type itself unannotated only when the decision record proves product value independent of compatibility. Name the retained value and evidence, every compatibility-only surface, the owner, and a review/removal trigger independent of the native-availability trigger.
+- Keep a `Backported` type itself unannotated only when the decision record proves product value independent of compatibility. Name the retained value and evidence, every compatibility-only surface and a review/removal trigger independent of the native-availability trigger.
 - For a retained unannotated type, still annotate every compatibility-only modifier, native conversion, bridge, compatibility initializer, and similar surface when the compiler can express the lifecycle. The exception applies only to the independently valuable type declaration, not to ordinary backport types, modifiers, or other compatibility-only surfaces.
 - For every other supported platform, record either that no native replacement exists or a platform-scoped reason why the compiler cannot express the intended lifecycle.
 - Do not use unconditional `@available(*, deprecated, ...)` for an API still needed below its native floor.
@@ -97,7 +100,7 @@ Compilation is not behavior, accessibility, visual, interaction, or data-integri
 
 ## Output Contract
 
-Return, in order: repository-ownership verdict; readiness table; category and linked decisions; behavior contract; rejected alternatives; risk; platform and lifecycle matrices; verification and gaps; owner and removal trigger. Lead reviews with blocking findings.
+Lead reviews with blocking findings. Report the consumer repository and module, readiness table, category and linked decisions, behavior contract, rejected alternatives, risk, platform and lifecycle matrices, verification results and gaps, and removal trigger. Include the named owner and planned app or package version when known.
 
 ## Common Mistakes
 

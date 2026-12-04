@@ -42,8 +42,8 @@ compatibility APIs must be implemented and owned by a consumer repository.
 Do not add Apple API methods, compatibility types, fallback implementations,
 or product-specific availability policy to this package's `Sources/`. A real
 backport requires the consumer's deployment targets, supported platforms,
-product semantics, call sites, tests, release policy, owner, and removal
-trigger; this repository cannot supply that context.
+product semantics, call sites, tests, release policy and removal trigger.
+The consumer supplies this context.
 
 Keep concrete compatibility examples in documentation and skill references,
 not in the package test target. Package tests should validate only the reusable
@@ -170,7 +170,10 @@ that identifies:
 - the supported platform and availability matrix;
 - correctness, accessibility, security, privacy, and data-integrity risks;
 - native-path and fallback-path verification;
-- ownership and the removal trigger.
+- the consumer repository, owning module and technical removal trigger.
+
+Record the minimum OS needed to review removal on each platform. A named
+owner and the app or package version expected to ship the change are optional.
 
 Keep availability branching inside the compatibility layer rather than at
 feature call sites. Do not claim semantic parity without evidence, and do not

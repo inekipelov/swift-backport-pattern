@@ -56,17 +56,20 @@ Before using the skill, provide or let the agent discover:
 - executable build, test, snapshot, accessibility, or UI-validation commands;
 - the repository's decision-record convention and the path selected for this
   decision;
-- a named owner and planned removal release;
+- a technical condition for removal or review, including the minimum OS
+  needed for the native replacement on each affected platform;
 - compiler and toolchain availability for checking the supported platform
   branches; and
 - the warning policy: whether compiler-enforced deprecation is expected, and
   how warnings initiate removal work.
 
-The skill cannot infer missing product semantics, ownership, lifecycle, or
-platform validation from this pattern package alone. When a material semantic,
-ownership, verification, or lifecycle input is missing, it must return a
-`Blocked` decision handoff: include the readiness table, the exact gap, the
-safe next action, and verified facts rather than speculating or implementing.
+A named owner and the app or package version expected to ship without the
+fallback are optional. Omit unknown values without asking. Determine OS
+support from the deployment targets and native API availability.
+
+If the consumer module, behavior, verification or technical lifecycle
+requirements are unclear, return a `Blocked` handoff with the readiness
+table, exact gap, safe next action and verified facts.
 
 ## Official Tool Documentation
 

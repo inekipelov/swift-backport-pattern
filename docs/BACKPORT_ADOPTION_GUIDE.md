@@ -46,7 +46,7 @@ A `no-op-fallback` is forbidden when degradation can affect correctness, accessi
 | --- | --- | --- | --- |
 | `redirect-fallback` | A near-equivalent legacy API exists and parameter mapping preserves user outcomes except explicit deltas | The remaining semantic drift is unacceptable | Document every semantic delta and unsupported parameter combination |
 | `compatibility-type` | The native API requires types unavailable on older OS versions and a stable call site is needed | Type invariants cannot be represented explicitly | Document invariants, availability-guarded native conversion, and platform exclusions |
-| `behavioral-polyfill` | Required behavior cannot accept redirect or no-op deltas | The team cannot own its implementation and removal cost | Document complexity, owner, validation, removal trigger, and migration path |
+| `behavioral-polyfill` | Required behavior cannot accept redirect or no-op deltas | The team cannot own its implementation and removal cost | Document complexity, responsible module, validation, removal trigger, and migration path |
 | `no-op-fallback` | The feature is progressive enhancement and unchanged legacy behavior is a safe degrade | Any required outcome, interaction, or layout contract can break | Prove the degrade is safe and document the user-visible delta |
 
 Definitions:
@@ -94,8 +94,19 @@ Start from the [Backport Decision Record](../.agents/skills/swiftui-backport-ado
 4. Correctness, accessibility, security, data-integrity, interaction, and layout risk.
 5. Platform/OS validation matrix and unexecutable gaps.
 6. Compiler lifecycle for each declaration or surface and platform: verified `deprecated`, optional `obsoleted`, and replacement message, or a no-replacement or platform-scoped exception reason.
-7. For a retained-type exception, the unannotated `Backported` type, its independent product value and evidence, every compatibility-only surface to deprecate, its owner, and a product review/removal trigger independent of native availability.
-8. Owner, decision date, removal trigger, and target release for any deferral.
+7. For a retained-type exception, the unannotated `Backported` type, its independent product value and evidence, every compatibility-only surface to deprecate, and a product review/removal trigger independent of native availability.
+8. Responsible repository and module, decision date and technical removal trigger.
+
+For OS backports, distinguish three versions in the decision record.
+
+| Version | Example | How to use it |
+| --- | --- | --- |
+| Current minimum OS | iOS 17 | Check each app, extension and package target that uses or builds the adapter. |
+| Minimum OS for removal review | iOS 27 | If the replacement requires iOS 27, wait until every affected target supports only iOS 27 or later. Verify native behavior before removal. |
+| Planned app or package version | App 4.2 | Optionally record which product release will ship without the adapter. Its version says nothing about OS support. |
+
+These numbers are illustrative. A named owner is also optional. A newer SDK
+can compile a native branch while older deployment targets still need the fallback.
 
 ## 5. Implementation Rules
 
@@ -120,7 +131,7 @@ availability, with a message naming the replacement and removal condition.
 
 The sole retained-type exception is a `Backported` type with documented product
 value independent of compatibility. That type may remain unannotated only when
-the decision record names the retained value, supporting evidence, owner, and
+the decision record names the retained value, supporting evidence and
 an independent product review/removal trigger. Compatibility-only modifiers,
 native conversions, bridges, compatibility initializers, and similar surfaces
 still receive lifecycle annotations when the compiler can express them. This
@@ -172,16 +183,17 @@ only after every supported target reaches the native API's availability:
 6. Remove the package dependency only after repository-wide searches prove no other uses remain.
 7. Close linked decision records independently with removal evidence, release, and validation matrices.
 
-Complete compatibility-only surface removal in the first release cycle after
-the deployment-target change. A retained type follows its independent product
-trigger. Record a reason and target release for any deferral.
+Complete removal in the first product release cycle after all affected deployment
+targets reach the required OS versions and the native replacement is verified.
+A retained type follows its independent product trigger. Record the reason
+for any deferral and the revised app or package version if known.
 
 ## 9. Anti-Patterns
 
 1. Undocumented differences between native and fallback branches.
 2. One wrapper API representing unrelated semantics.
 3. No-op fallback for a required or accessibility-relevant outcome without neutrality evidence.
-4. Compatibility helper with no owner or removal trigger.
+4. Compatibility helper with no responsible module or technical removal trigger.
 5. Feature-level availability checks duplicated around a unified backport API.
 6. Documentation examples that look executable but omit required types or conversions.
 7. Leaving compatibility-only surfaces unannotated because their `Backported` type has independent product value.

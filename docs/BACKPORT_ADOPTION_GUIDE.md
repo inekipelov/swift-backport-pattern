@@ -69,11 +69,11 @@ implementations. Their complete category-oriented examples are available in the
 | `behavioral-polyfill` | `View.backport.glassEffect` | Builds custom legacy behavior from material, tint, border, clipping, and shadow on iOS, macOS, tvOS, and watchOS | Approximates native rendering and interaction; the consumer's visionOS branch is a separately documented no-op |
 | `no-op-fallback` | `View.backport.backgroundExtensionEffect` | The effect is progressive enhancement | Returns the original view before Apple OS 26 and provides no background extension effect |
 
-The README shows each unified call site. These examples are reference material,
-not package validation. Native and fallback branches must be compiled and
-verified in the consumer repository against its supported SDKs and deployment
-targets. Compilation alone does not prove visual, interaction, accessibility,
-or fallback-runtime behavior.
+The category reference shows each unified call site. These examples are
+reference material, not package validation. Native and fallback branches must
+be compiled and verified in the consumer repository against its supported SDKs
+and deployment targets. Compilation alone does not prove visual, interaction,
+accessibility, or fallback-runtime behavior.
 
 The `View.badge(_:)` reference in the README is a second `no-op-fallback`
 example. It is valid only when the badge is supplementary; a required status,

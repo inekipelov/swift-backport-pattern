@@ -21,8 +21,8 @@ Use each source for the responsibility it owns:
    merged.
 3. The [`Release Guide`](docs/RELEASING.md) defines release authorization,
    SemVer calculation, publication, ordering, and recovery policy.
-4. [`.agents/skills/swiftui-backport-adoption/SKILL.md`](.agents/skills/swiftui-backport-adoption/SKILL.md)
-   defines the normative repeatable AI workflow for SwiftUI backport work.
+4. [`.agents/skills/swift-backport-adoption/SKILL.md`](.agents/skills/swift-backport-adoption/SKILL.md)
+   defines the normative repeatable AI workflow for Swift backport work.
 5. [`docs/BACKPORT_ADOPTION_GUIDE.md`](docs/BACKPORT_ADOPTION_GUIDE.md) provides
    human-readable backport rationale and examples; it does not override the
    skill workflow.
@@ -155,14 +155,14 @@ target.
 
 For a concrete backport design, review, migration, or removal, work in the
 consumer repository and use the
-[`swiftui-backport-adoption` skill](.agents/skills/swiftui-backport-adoption/SKILL.md)
+[`swift-backport-adoption` skill](.agents/skills/swift-backport-adoption/SKILL.md)
 as the normative workflow. The [Backport Adoption Guide](docs/BACKPORT_ADOPTION_GUIDE.md)
 provides developer-facing rationale and examples without overriding that
 workflow. Verify native API signatures and availability against primary Apple
 documentation or installed SDK declarations.
 
 Create or update a consumer-owned
-[`backport-decision-record`](.agents/skills/swiftui-backport-adoption/assets/backport-decision-record.md)
+[`backport-decision-record`](.agents/skills/swift-backport-adoption/assets/backport-decision-record.md)
 that identifies:
 
 - one semantic category;
@@ -253,8 +253,8 @@ blocks readiness and merge; fix it or report the exact unresolved blocker.
 ## AI-Assisted Contributions
 
 Before modifying the repository, an AI agent must read `AGENTS.md` and this
-guide. It must load the project `swiftui-backport-adoption` skill whenever
-SwiftUI backport semantics are involved.
+guide. It must load the project `swift-backport-adoption` skill whenever
+Swift backport semantics are involved.
 
 AI agents must preserve human changes, stay within the approved scope, disclose
 assumptions, and never fabricate commands, tests, reviews, or results. Pull

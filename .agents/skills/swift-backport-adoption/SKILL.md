@@ -1,13 +1,15 @@
 ---
-name: swiftui-backport-adoption
-description: Use when creating, reviewing, migrating, or removing a SwiftUI compatibility API that uses Backport, Backported, availability checks, fallback behavior, polyfills, or OS-version bridging.
+name: swift-backport-adoption
+description: Use when creating, reviewing, migrating, or removing a Swift compatibility API that uses Backport, Backported, availability checks, fallback behavior, polyfills, or OS-version bridging.
 ---
 
-# SwiftUI Backport Adoption
+# Swift Backport Adoption
 
 ## Core Principle
 
 Preserve one stable call site while making every native/fallback semantic difference explicit, owned, tested, and removable.
+
+Apply this workflow to Swift APIs across frameworks, including SwiftUI and MetricKit. For a callback-to-async adapter, verify event granularity, ordering, buffering and cancellation. When optional instrumentation is unavailable, a safe no-op must still run the underlying operation once and preserve its result or error.
 
 ## Confirm Repository Ownership
 
@@ -50,7 +52,7 @@ Read [references/category-examples.md](references/category-examples.md) before s
 | `behavioral-polyfill` | Required behavior needs a custom legacy implementation. |
 | `no-op-fallback` | The API is progressive enhancement and unchanged legacy behavior is proven safe. |
 
-Do not use `no-op-fallback` when correctness, accessibility, security, data integrity, required interaction, or required layout can change. A `Backported` type and its consuming modifier are linked decisions when each can be removed independently: give each its own category and record, cross-link them, and document their different removal triggers.
+Do not use `no-op-fallback` when correctness, accessibility, security, data integrity, required interaction, or required layout can change. A `Backported` type and its consuming API are linked decisions when each can be removed independently: give each its own category and record, cross-link them, and document their different removal triggers.
 
 Resolve the decision-record path in this order: repository instructions; an existing ADR or decision-record convention; then `docs/backports/<api-name>.md` when that new path is permitted. Copy [assets/backport-decision-record.md](assets/backport-decision-record.md), set its status, and complete every section before implementation, including rejected categories.
 

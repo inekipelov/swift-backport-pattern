@@ -11,7 +11,7 @@ package's `Sources/`. Concrete implementations, semantic decisions, evidence,
 ownership, and removal records belong in consumer app or package modules.
 
 For the normative repeatable AI workflow, use the
-[`swiftui-backport-adoption` skill](../.agents/skills/swiftui-backport-adoption/SKILL.md).
+[`swift-backport-adoption` skill](../.agents/skills/swift-backport-adoption/SKILL.md).
 This guide provides developer-facing rationale and examples; it does not
 override that workflow.
 
@@ -60,7 +60,7 @@ Definitions:
 The following examples are reduced from the consumer-owned
 [`swiftui-liquid-glass-backport`](https://github.com/inekipelov/swiftui-liquid-glass-backport)
 implementations. Their complete category-oriented examples are available in the
-[`swiftui-backport-adoption` reference](../.agents/skills/swiftui-backport-adoption/references/category-examples.md).
+[`swift-backport-adoption` reference](../.agents/skills/swift-backport-adoption/references/category-examples.md).
 
 | Category | Consumer API | Why it fits | Explicit fallback delta |
 | --- | --- | --- | --- |
@@ -86,7 +86,7 @@ decision, including internal decisions. When a `Backported` type and its
 consuming modifier can be removed independently, create separate cross-linked
 records with their own categories and removal triggers.
 
-Start from the [Backport Decision Record](../.agents/skills/swiftui-backport-adoption/assets/backport-decision-record.md) and record:
+Start from the [Backport Decision Record](../.agents/skills/swift-backport-adoption/assets/backport-decision-record.md) and record:
 
 1. Readiness status for every required consumer input, lifecycle status, native API, availability, consumer deployment targets, and supported platforms.
 2. Selected semantic category and rejected alternatives.

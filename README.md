@@ -99,7 +99,7 @@ Image(systemName: "photo")
 
 These APIs remain consumer-owned; the package ships only their namespace.
 Their complete implementations live in the
-[`swiftui-backport-adoption` reference](.agents/skills/swiftui-backport-adoption/references/category-examples.md).
+[`swift-backport-adoption` reference](.agents/skills/swift-backport-adoption/references/category-examples.md).
 
 ## Documentation
 

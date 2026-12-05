@@ -20,10 +20,10 @@ final class RepositoryStructureTests: XCTestCase {
             "docs/AI_AGENT_ADOPTION.md",
             "docs/BACKPORT_ADOPTION_GUIDE.md",
             "docs/RELEASING.md",
-            ".agents/skills/swiftui-backport-adoption/SKILL.md",
-            ".agents/skills/swiftui-backport-adoption/agents/openai.yaml",
-            ".agents/skills/swiftui-backport-adoption/assets/backport-decision-record.md",
-            ".agents/skills/swiftui-backport-adoption/references/category-examples.md",
+            ".agents/skills/swift-backport-adoption/SKILL.md",
+            ".agents/skills/swift-backport-adoption/agents/openai.yaml",
+            ".agents/skills/swift-backport-adoption/assets/backport-decision-record.md",
+            ".agents/skills/swift-backport-adoption/references/category-examples.md",
         ]
 
         for path in requiredPaths {
@@ -46,14 +46,14 @@ final class RepositoryStructureTests: XCTestCase {
 
     func testClaudeSkillBridgeTargetsCanonicalSkill() throws {
         let bridge = repositoryRoot.appendingPathComponent(
-            ".claude/skills/swiftui-backport-adoption"
+            ".claude/skills/swift-backport-adoption"
         )
         let attributes = try fileManager.attributesOfItem(atPath: bridge.path)
 
         XCTAssertEqual(attributes[.type] as? FileAttributeType, .typeSymbolicLink)
 
         let destination = try fileManager.destinationOfSymbolicLink(atPath: bridge.path)
-        XCTAssertEqual(destination, "../../.agents/skills/swiftui-backport-adoption")
+        XCTAssertEqual(destination, "../../.agents/skills/swift-backport-adoption")
 
         let resolvedTarget = bridge
             .deletingLastPathComponent()
@@ -69,9 +69,9 @@ final class RepositoryStructureTests: XCTestCase {
         )
     }
 
-    func testSwiftUIBackportSkillFrontmatterMatchesItsDirectory() throws {
+    func testSwiftBackportSkillFrontmatterMatchesItsDirectory() throws {
         let skillDirectory = repositoryRoot.appendingPathComponent(
-            ".agents/skills/swiftui-backport-adoption"
+            ".agents/skills/swift-backport-adoption"
         )
         let skillFile = skillDirectory.appendingPathComponent("SKILL.md")
         let content = try String(contentsOf: skillFile, encoding: .utf8)

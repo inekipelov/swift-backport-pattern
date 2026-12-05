@@ -1,10 +1,10 @@
 # AI Agent Adoption
 
 The package includes one canonical project skill for designing, reviewing,
-migrating, and removing SwiftUI backports:
+migrating, and removing Swift backports:
 
 ```text
-.agents/skills/swiftui-backport-adoption/
+.agents/skills/swift-backport-adoption/
 ```
 
 The skill guides concrete work in consumer repositories. It does not make a
@@ -15,23 +15,33 @@ this repository's `Sources/`.
 
 - Codex discovers the skill from `.agents/skills` and reads `AGENTS.md`.
 - OpenCode discovers the same `.agents/skills` folder and reads `AGENTS.md`.
-- Claude Code reads `CLAUDE.md`, which imports `AGENTS.md`, and discovers the same skill through `.claude/skills/swiftui-backport-adoption`.
+- Claude Code reads `CLAUDE.md`, which imports `AGENTS.md`, and discovers the same skill through `.claude/skills/swift-backport-adoption`.
 
 The Claude directory symlink requires Claude Code 2.1.203 or newer. Use the wrapper fallback below for older versions or environments that do not preserve links.
 
 Invoke it explicitly when needed:
 
-- Codex: `Use $swiftui-backport-adoption to review this compatibility API.`
-- Claude Code: `/swiftui-backport-adoption review this compatibility API.`
-- OpenCode: ask the agent to load and use the `swiftui-backport-adoption` skill.
+- Codex: `Use $swift-backport-adoption to review this compatibility API.`
+- Claude Code: `/swift-backport-adoption review this compatibility API.`
+- OpenCode: ask the agent to load and use the `swift-backport-adoption` skill.
 
 ## In a Consumer Repository
 
+### Upgrading from 0.3.1 or earlier
+
+If you installed `swiftui-backport-adoption`, move the existing skill directory
+to `.agents/skills/swift-backport-adoption` before refreshing it. Preserve local
+customizations and the license. Update explicit prompts, skill allowlists,
+links to the decision template and any Claude bridge. Verify that only the new
+name is discoverable. Swift imports and existing `Backport` calls stay the same.
+
+### Installing the skill
+
 Adding the Swift package dependency does not add the package repository's root instructions to the consumer repository's agent context. Vendor the skill separately when agents in the consumer repository should follow this workflow.
 
-1. Copy `.agents/skills/swiftui-backport-adoption` from a tagged package checkout into the consumer repository at the same path.
+1. Copy `.agents/skills/swift-backport-adoption` from a tagged package checkout into the consumer repository at the same path.
 2. Add the consumer repository's build, test, platform, and architecture rules to its own `AGENTS.md`.
-3. For Claude Code, create `.claude/skills/swiftui-backport-adoption` as a relative link to `../../.agents/skills/swiftui-backport-adoption`.
+3. For Claude Code, create `.claude/skills/swift-backport-adoption` as a relative link to `../../.agents/skills/swift-backport-adoption`.
 4. If the consumer already has a `CLAUDE.md`, import `@AGENTS.md` from it instead of duplicating shared rules.
 5. Review skill changes when updating the package version; do not overwrite consumer-specific repository guidance.
 
@@ -39,10 +49,10 @@ On macOS, create the Claude skill bridge from the consumer repository root:
 
 ```sh
 mkdir -p .claude/skills
-ln -s ../../.agents/skills/swiftui-backport-adoption .claude/skills/swiftui-backport-adoption
+ln -s ../../.agents/skills/swift-backport-adoption .claude/skills/swift-backport-adoption
 ```
 
-If links are unavailable in the consumer environment, keep a small Claude wrapper that directs the agent to read the canonical `.agents/skills/swiftui-backport-adoption/SKILL.md`; do not maintain a second full workflow.
+If links are unavailable in the consumer environment, keep a small Claude wrapper that directs the agent to read the canonical `.agents/skills/swift-backport-adoption/SKILL.md`; do not maintain a second full workflow.
 
 ## Required Consumer Context
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Swift Backport Adoption"
+  short_description: "Create, review, migrate, and remove Swift compatibility APIs"
+  default_prompt: "Use $swift-backport-adoption to create, review, migrate, or remove a Swift compatibility API."
